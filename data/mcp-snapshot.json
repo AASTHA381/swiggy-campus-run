@@ -1,0 +1,455 @@
+{
+  "_source": "Captured by hand from Swiggy MCP (Food server) via MCP Inspector on 7 Dec 2026: search_restaurants (campus address, query 'biryani') and get_restaurant_menu. Four Seasons campusPrice = printed restaurant menu price (verified). Pista House campusPrice = estimated (~25% below app, matching Four Seasons pattern; to verify in pilot).",
+  "partnerId": "1234390",
+  "partnerIds": [
+    "1234390",
+    "1385917"
+  ],
+  "run": {
+    "campus": "NMIMS Jadcherla",
+    "gate": "Main Gate Hub",
+    "orderCloseBy": "9:00 PM",
+    "arriveBy": "10:15 PM",
+    "pickupClosesAt": "11:30 PM",
+    "campusGateClosesAt": "10:00 PM",
+    "restaurantMinimum": 2000,
+    "freeDeliveryAt": 10,
+    "discountAt": 15,
+    "discountRate": 0.05,
+    "distanceKm": 11.0,
+    "runFee": 78.75,
+    "otherChargesRate": 0.0101
+  },
+  "slots": [
+    {
+      "id": "early",
+      "label": "6:40 PM Campus Drop",
+      "orderBy": "6:00 PM",
+      "arriveBy": "6:40 PM",
+      "pickupUntil": "8:30 PM",
+      "lateNight": false,
+      "tag": "Early Evening"
+    },
+    {
+      "id": "dinner",
+      "label": "7:30 PM Dinner Drop",
+      "orderBy": "6:15 PM",
+      "arriveBy": "7:30 PM",
+      "pickupUntil": "9:30 PM",
+      "lateNight": false,
+      "tag": "Everyday"
+    },
+    {
+      "id": "evening",
+      "label": "9:00 PM Evening Drop",
+      "orderBy": "7:45 PM",
+      "arriveBy": "9:00 PM",
+      "pickupUntil": "10:00 PM",
+      "lateNight": false,
+      "tag": "Peak (88% order 6–8 PM)"
+    },
+    {
+      "id": "latenight",
+      "label": "10:15 PM Late-Night Locker",
+      "orderBy": "9:00 PM",
+      "arriveBy": "10:15 PM",
+      "pickupUntil": "11:30 PM",
+      "lateNight": true,
+      "tag": "No offline rival · Warm till 11:30 PM"
+    }
+  ],
+  "dineoutDeals": [
+    {
+      "id": "d1",
+      "name": "Four Seasons Family Dining",
+      "area": "Jadcherla Town · 11 km",
+      "deal": "20% off bill (Student Rewards) + extra 10% for 6+ group",
+      "slot": "Fri & Sat · 7:00–9:30 PM"
+    },
+    {
+      "id": "d2",
+      "name": "Pista House Cafe & Dining",
+      "area": "Jadcherla Town · 9.7 km",
+      "deal": "Flat ₹200 off group table of 4+ via Swiggy Dineout",
+      "slot": "Sat & Sun · 1:00–9:00 PM"
+    }
+  ],
+  "restaurants": [
+    {
+      "id": "1234390",
+      "name": "Four Seasons Restaurant",
+      "cuisines": [
+        "Chinese",
+        "Biryani",
+        "Curries"
+      ],
+      "avgRating": 3.9,
+      "distanceKm": 11,
+      "deliveryTimeRange": "35-45 MINS",
+      "costForTwo": "₹250",
+      "availabilityStatus": "OPEN",
+      "partner": true,
+      "imageUrl": "https://media-assets.swiggy.com/swiggy/image/upload/RX_THUMBNAIL/IMAGES/VENDOR/2025/10/16/7650a311-1800-471d-b6e5-72bd15e7fa53_1234390.jpg"
+    },
+    {
+      "id": "1385917",
+      "name": "Pista House Tea & Bakery",
+      "cuisines": [
+        "Burgers",
+        "Rolls",
+        "Pizza"
+      ],
+      "avgRating": 3.8,
+      "distanceKm": 9.7,
+      "deliveryTimeRange": "30-40 MINS",
+      "costForTwo": "₹300",
+      "availabilityStatus": "OPEN",
+      "partner": true,
+      "estimatedPrices": true,
+      "imageUrl": "https://media-assets.swiggy.com/swiggy/image/upload/RX_THUMBNAIL/IMAGES/VENDOR/2026/6/1/08206842-b2cb-41ec-8497-8c04d83c6579_1385917.jpg"
+    },
+    {
+      "id": "1228157",
+      "name": "Kritunga Restaurant",
+      "cuisines": [
+        "Chinese",
+        "Biryani",
+        "Snacks"
+      ],
+      "avgRating": 3.8,
+      "distanceKm": 9.7,
+      "deliveryTimeRange": "30-35 MINS",
+      "costForTwo": "₹250",
+      "availabilityStatus": "OPEN",
+      "partner": false
+    },
+    {
+      "id": "1311779",
+      "name": "Shalom Food Court",
+      "cuisines": [
+        "Chinese",
+        "Biryani",
+        "Snacks"
+      ],
+      "avgRating": 3.9,
+      "distanceKm": 9.9,
+      "deliveryTimeRange": "25-30 MINS",
+      "costForTwo": "₹200",
+      "availabilityStatus": "OPEN",
+      "partner": false
+    }
+  ],
+  "menus": {
+    "1234390": [
+      {
+        "id": "184898646",
+        "name": "Dal tadka",
+        "veg": true,
+        "appPrice": 239,
+        "campusPrice": 179,
+        "imageUrl": "https://media-assets.swiggy.com/swiggy/image/upload/FOOD_CATALOG/IMAGES/CMS/2026/8/21/a0f400cc-efc7-40d4-96f4-30fe079c6cfb_e005f37a-b21b-4724-8743-7b86a97055b8.jpg"
+      },
+      {
+        "id": "184898647",
+        "name": "Dal makhani",
+        "veg": true,
+        "appPrice": 285,
+        "campusPrice": 199,
+        "imageUrl": "https://media-assets.swiggy.com/swiggy/image/upload/FOOD_CATALOG/IMAGES/CMS/2026/1/19/98fdd6c9-1d53-492f-bfb6-29963558297e_c04776c7-0d61-43bd-a949-23143405bbf8.JPG"
+      },
+      {
+        "id": "184898660",
+        "name": "Paneer afghani",
+        "veg": true,
+        "appPrice": 399,
+        "campusPrice": 299,
+        "imageUrl": "https://media-assets.swiggy.com/swiggy/image/upload/FOOD_CATALOG/IMAGES/CMS/2026/1/29/917ee113-dbad-4bfe-bb56-ec0b27e2646c_d9a721cc-0db1-4d6b-8f3d-7ee81351bdd5.JPG",
+        "bestseller": true
+      },
+      {
+        "id": "184898661",
+        "name": "Palak paneer",
+        "veg": true,
+        "appPrice": 399,
+        "campusPrice": 299,
+        "imageUrl": "https://media-assets.swiggy.com/swiggy/image/upload/FOOD_CATALOG/IMAGES/CMS/2026/2/6/d38489b8-1683-4043-b15d-fe576add0841_0257645c-605e-499d-98bb-aadb775c7b1b.JPG"
+      },
+      {
+        "id": "184898662",
+        "name": "Kadhai paneer",
+        "veg": true,
+        "appPrice": 399,
+        "campusPrice": 299,
+        "imageUrl": "https://media-assets.swiggy.com/swiggy/image/upload/FOOD_CATALOG/IMAGES/CMS/2026/1/14/138ac56b-2562-4a22-aaed-72dd41d37035_eacccd4e-331f-4597-b420-ee98f4342339.JPG",
+        "bestseller": true
+      },
+      {
+        "id": "184898663",
+        "name": "Paneer chatpata",
+        "veg": true,
+        "appPrice": 399,
+        "campusPrice": 299,
+        "imageUrl": "https://media-assets.swiggy.com/swiggy/image/upload/FOOD_CATALOG/IMAGES/CMS/2026/2/7/e540d3f0-b25f-41b5-b315-316967e336b4_112f3b11-9d8a-4042-8561-2c543cfc9caa.JPG"
+      },
+      {
+        "id": "184898664",
+        "name": "Paneer bemisal",
+        "veg": true,
+        "appPrice": 399,
+        "campusPrice": 299
+      },
+      {
+        "id": "184898665",
+        "name": "Paneer khurchan",
+        "veg": true,
+        "appPrice": 399,
+        "campusPrice": 299,
+        "imageUrl": "https://media-assets.swiggy.com/swiggy/image/upload/FOOD_CATALOG/IMAGES/CMS/2026/1/18/02ed350d-03d6-4ee1-9882-efeed685a018_09f801c5-bba7-4513-b831-c1a7f7de108e.JPG"
+      },
+      {
+        "id": "184898668",
+        "name": "Chicken tikka masala",
+        "veg": false,
+        "appPrice": 399,
+        "campusPrice": 299,
+        "imageUrl": "https://media-assets.swiggy.com/swiggy/image/upload/FOOD_CATALOG/IMAGES/CMS/2026/1/17/323350a6-6ae3-419c-a747-d549b8444946_e30437f5-0141-4250-a484-7da3f237ed6a.JPG",
+        "bestseller": true
+      },
+      {
+        "id": "184898669",
+        "name": "Dum ka chicken",
+        "veg": false,
+        "appPrice": 399,
+        "campusPrice": 299,
+        "imageUrl": "https://media-assets.swiggy.com/swiggy/image/upload/FOOD_CATALOG/IMAGES/CMS/2026/2/8/43c12c22-f320-474f-85eb-6baa3799771c_10267a7a-0490-4a96-aa5a-8a2170fabb87.JPG"
+      },
+      {
+        "id": "184898672",
+        "name": "Kolhapuri chicken",
+        "veg": false,
+        "appPrice": 399,
+        "campusPrice": 299,
+        "imageUrl": "https://media-assets.swiggy.com/swiggy/image/upload/FOOD_CATALOG/IMAGES/CMS/2026/1/16/92ce41a4-9ec3-4737-a9e7-eab25e758463_35900fb0-5875-4a76-9e84-31220f2797ab.JPG"
+      },
+      {
+        "id": "184898673",
+        "name": "Pepper chicken",
+        "veg": false,
+        "appPrice": 399,
+        "campusPrice": 299,
+        "imageUrl": "https://media-assets.swiggy.com/swiggy/image/upload/FOOD_CATALOG/IMAGES/CMS/2026/1/29/c9bae268-6565-4608-bc9e-4156e78c3534_cbc28821-07dc-4ca4-9616-f99e7a0e678a.JPG"
+      },
+      {
+        "id": "184898675",
+        "name": "Mughlai chicken",
+        "veg": false,
+        "appPrice": 399,
+        "campusPrice": 299,
+        "imageUrl": "https://media-assets.swiggy.com/swiggy/image/upload/FOOD_CATALOG/IMAGES/CMS/2026/2/6/4b92e27e-1626-4787-9b74-11468ee26ea7_d9b5e46e-5a99-48fa-9b6b-83b0975e1583.JPG"
+      },
+      {
+        "id": "184898676",
+        "name": "Murgh methi",
+        "veg": false,
+        "appPrice": 399,
+        "campusPrice": 299,
+        "imageUrl": "https://media-assets.swiggy.com/swiggy/image/upload/FOOD_CATALOG/IMAGES/CMS/2026/2/7/ab6387f8-1c31-4468-ae8a-c8720debdf1d_76151861-13fd-4398-8011-4ae72d887b7d.JPG"
+      },
+      {
+        "id": "184898677",
+        "name": "Murgh afghani",
+        "veg": false,
+        "appPrice": 399,
+        "campusPrice": 299,
+        "imageUrl": "https://media-assets.swiggy.com/swiggy/image/upload/FOOD_CATALOG/IMAGES/CMS/2026/1/30/744f4b5f-f119-40db-afea-238b8623299a_6fcba3fb-7323-41d5-9de4-3dde6616e04d.JPG"
+      },
+      {
+        "id": "184898680",
+        "name": "Murgh musallam",
+        "veg": false,
+        "appPrice": 419,
+        "campusPrice": 299,
+        "imageUrl": "https://media-assets.swiggy.com/swiggy/image/upload/FOOD_CATALOG/IMAGES/CMS/2026/2/7/c3a984e1-7baa-4ff8-8bbb-c2c181b5b027_1022f923-ae95-4d48-8018-fc8bc31dfb48.JPG"
+      },
+      {
+        "id": "184898723",
+        "name": "Egg 65",
+        "veg": false,
+        "appPrice": 329,
+        "campusPrice": 229,
+        "imageUrl": "https://media-assets.swiggy.com/swiggy/image/upload/FOOD_CATALOG/IMAGES/CMS/2026/1/26/351389fb-76cd-4167-a59c-410cea303d9e_e9210bfe-1389-4058-9f4d-3da2590ee078.JPG"
+      }
+    ],
+    "1385917": [
+      {
+        "id": "203235771",
+        "name": "French Fries",
+        "veg": true,
+        "appPrice": 112,
+        "campusPrice": 85,
+        "imageUrl": "https://media-assets.swiggy.com/swiggy/image/upload/FOOD_CATALOG/IMAGES/CMS/2026/8/21/d4b8953b-ea97-4299-8ab8-7d75c38244d4_69d05549-743d-4f7c-a14a-65a60758e4ab.jpg",
+        "bestseller": true
+      },
+      {
+        "id": "203235806",
+        "name": "Veg Burger",
+        "veg": true,
+        "appPrice": 124,
+        "campusPrice": 95,
+        "imageUrl": "https://media-assets.swiggy.com/swiggy/image/upload/FOOD_CATALOG/IMAGES/CMS/2026/8/21/b0567aec-e50d-4151-ba6c-02a0974ff8e9_d0b3faba-3a78-4460-8828-f1da2708e961.jpg"
+      },
+      {
+        "id": "203235781",
+        "name": "Paneer Roll",
+        "veg": true,
+        "appPrice": 149,
+        "campusPrice": 115,
+        "imageUrl": "https://media-assets.swiggy.com/swiggy/image/upload/FOOD_CATALOG/IMAGES/CMS/2026/9/22/f8ada50e-6cb2-471d-a6fb-a97f3372d3ac_b400c20f-6722-4bea-ac35-91ce23c17842.jpg"
+      },
+      {
+        "id": "203235770",
+        "name": "Paneer Cheese Burger",
+        "veg": true,
+        "appPrice": 162,
+        "campusPrice": 120,
+        "imageUrl": "https://media-assets.swiggy.com/swiggy/image/upload/FOOD_CATALOG/IMAGES/CMS/2026/9/22/9c549ee4-504a-43c5-82e2-ec7fd996837c_d1371a72-8bfe-4694-9b9f-ca99fa6eb3ee.jpg",
+        "bestseller": true
+      },
+      {
+        "id": "203235773",
+        "name": "Chicken Cheese Burger",
+        "veg": false,
+        "appPrice": 162,
+        "campusPrice": 120,
+        "imageUrl": "https://media-assets.swiggy.com/swiggy/image/upload/FOOD_CATALOG/IMAGES/CMS/2026/8/24/7e313768-d49f-4056-874d-b295ad74581d_7299304c-7557-4145-92a1-5f2914762b13.jpg",
+        "bestseller": true
+      },
+      {
+        "id": "203235786",
+        "name": "Chicken Kathi Roll",
+        "veg": false,
+        "appPrice": 162,
+        "campusPrice": 120,
+        "imageUrl": "https://media-assets.swiggy.com/swiggy/image/upload/FOOD_CATALOG/IMAGES/CMS/2026/8/21/ad5fec73-6385-4c1f-8af7-6d68ce515c18_2fff5c3a-9274-4900-bb7e-f4655ae62db7.jpg",
+        "bestseller": true
+      },
+      {
+        "id": "203235782",
+        "name": "Special Veg Pizza [7 Inch]",
+        "veg": true,
+        "appPrice": 187,
+        "campusPrice": 140
+      },
+      {
+        "id": "203235789",
+        "name": "Chicken Cheese Pizza [7 Inch]",
+        "veg": false,
+        "appPrice": 289,
+        "campusPrice": 215,
+        "bestseller": true
+      }
+    ]
+  },
+  "seedStudents": [
+    {
+      "name": "Rohan",
+      "items": [
+        "184898660",
+        "184898646"
+      ]
+    },
+    {
+      "name": "Ayesha",
+      "items": [
+        "184898668"
+      ]
+    },
+    {
+      "name": "Karthik",
+      "items": [
+        "184898669"
+      ]
+    },
+    {
+      "name": "Meera",
+      "items": [
+        "184898672"
+      ]
+    },
+    {
+      "name": "Kabir",
+      "items": [
+        "203235773",
+        "203235771"
+      ]
+    },
+    {
+      "name": "Neha",
+      "items": [
+        "203235781"
+      ]
+    }
+  ],
+  "joinWaves": [
+    [
+      {
+        "name": "Sana",
+        "items": [
+          "184898680",
+          "184898647"
+        ]
+      },
+      {
+        "name": "Dev",
+        "items": [
+          "184898675"
+        ]
+      },
+      {
+        "name": "Priya",
+        "items": [
+          "203235782"
+        ]
+      },
+      {
+        "name": "Arjun",
+        "items": [
+          "203235786",
+          "203235771"
+        ]
+      }
+    ],
+    [
+      {
+        "name": "Tanvi",
+        "items": [
+          "184898662"
+        ]
+      },
+      {
+        "name": "Vikram",
+        "items": [
+          "184898723"
+        ]
+      },
+      {
+        "name": "Ananya",
+        "items": [
+          "203235770"
+        ]
+      },
+      {
+        "name": "Siddharth",
+        "items": [
+          "203235789"
+        ]
+      },
+      {
+        "name": "Diya",
+        "items": [
+          "184898661"
+        ]
+      }
+    ]
+  ]
+}

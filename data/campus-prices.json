@@ -1,0 +1,23 @@
+{
+  "_note": "Printed restaurant menu prices (phone bulk orders), read from the menu photo. Keyed by lowercase dish name as listed on Swiggy. Not from MCP.",
+  "restaurantName": "Four Seasons Restaurant",
+  "prices": {
+    "dal tadka": 179,
+    "dal makhani": 199,
+    "paneer afghani": 299,
+    "palak paneer": 299,
+    "kadhai paneer": 299,
+    "paneer chatpata": 299,
+    "paneer bemisal": 299,
+    "paneer khurchan": 299,
+    "chicken tikka masala": 299,
+    "dum ka chicken": 299,
+    "kolhapuri chicken": 299,
+    "pepper chicken": 299,
+    "mughlai chicken": 299,
+    "murgh methi": 299,
+    "murgh afghani": 299,
+    "murgh musallam": 299,
+    "egg 65": 229
+  }
+}

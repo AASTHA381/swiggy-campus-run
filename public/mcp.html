@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Swiggy Food MCP · Campus Gate-Hub data feed</title>
+  <style>
+    :root {
+      --orange: #fc8019; --orange-deep: #e86b07; --green: #1ba672; --green-dark: #148358;
+      --plum-1: #1a0416; --plum-2: #500038; --ink: #1b1423; --mute: #6b6577; --line: #e7e3ec; --bg: #f4f3f6;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; height: 100%; }
+    body {
+      background: var(--bg); color: var(--ink); overflow: hidden;
+      font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    }
+    .top {
+      height: 54px; padding: 0 32px; display: flex; align-items: center; justify-content: space-between;
+      background: linear-gradient(90deg, var(--plum-1), var(--plum-2)); color: #fff;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand b { font-size: 18px; letter-spacing: -.2px; }
+    .brand span { color: #ffc89a; font-weight: 600; }
+    .brand small { display: block; font-size: 11.5px; color: rgba(255,255,255,.7); margin-top: 2px; font-weight: 500; }
+    .chips { display: flex; gap: 8px; align-items: center; }
+    .chip {
+      font-size: 11.5px; font-weight: 700; padding: 6px 12px; border-radius: 99px;
+      border: 1px solid rgba(255,255,255,.22); background: rgba(255,255,255,.08); color: #fff; white-space: nowrap;
+    }
+    .chip.ok { border-color: rgba(110, 231, 183, .5); background: rgba(27, 166, 114, .22); color: #a7f3d0; }
+
+    .body {
+      display: grid; grid-template-columns: 500px minmax(0, 1fr); gap: 22px;
+      padding: 14px 32px 84px; height: calc(100% - 54px);
+    }
+    h2 { margin: 0 0 8px; font-size: 11.5px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--mute); }
+    .col { display: flex; flex-direction: column; gap: 10px; min-height: 0; }
+
+    /* Tool call cards */
+    .call {
+      background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 10px 14px;
+      opacity: .45; transform: translateY(6px); transition: opacity .45s ease, transform .45s ease, border-color .3s ease, box-shadow .3s ease;
+    }
+    .call.on { opacity: 1; transform: none; }
+    .call.run { border-color: #ffc089; box-shadow: 0 8px 26px rgba(252, 128, 25, .16); }
+    .call.done { border-color: #bfe8d4; }
+    .call-hd { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .call-hd .n {
+      width: 24px; height: 24px; border-radius: 50%; background: #efeaf3; color: var(--ink);
+      font-size: 12px; font-weight: 800; display: grid; place-items: center; flex-shrink: 0; transition: background .3s, color .3s;
+    }
+    .call.run .n { background: var(--orange); color: #fff; }
+    .call.done .n { background: var(--green); color: #fff; }
+    .call-hd code { font-family: ui-monospace, 'SF Mono', Menlo, monospace; font-size: 15px; font-weight: 800; flex: 1; margin-left: 10px; }
+    .status { font-size: 11.5px; font-weight: 800; color: var(--mute); display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+    .call.run .status { color: var(--orange-deep); }
+    .call.done .status { color: var(--green-dark); }
+    .spin { width: 11px; height: 11px; border-radius: 50%; border: 2px solid #ffd7b3; border-top-color: var(--orange); animation: sp .7s linear infinite; display: none; }
+    .call.run .spin { display: inline-block; }
+    @keyframes sp { to { transform: rotate(360deg); } }
+    pre {
+      margin: 7px 0 0; padding: 6px 10px; border-radius: 9px; background: #14101a; color: #c7d2fe;
+      font-family: ui-monospace, 'SF Mono', Menlo, monospace; font-size: 11.5px; line-height: 1.45; overflow: hidden; white-space: pre-wrap;
+    }
+    pre .k { color: #93c5fd; } pre .s { color: #fcd9a8; } pre .m { color: #6b6577; }
+    .res { margin-top: 6px; font-size: 12.5px; line-height: 1.4; color: var(--ink); min-height: 18px; }
+    .res b { color: var(--green-dark); }
+    .res .dim { color: var(--mute); }
+    .locked {
+      display: flex; align-items: center; gap: 10px; padding: 9px 14px; border-radius: 12px;
+      border: 1px dashed #d4c9de; color: var(--mute); font-size: 12.5px; background: #faf9fb;
+    }
+    .locked code { font-family: ui-monospace, Menlo, monospace; font-weight: 800; color: #b3261e; text-decoration: line-through; }
+    .locked b { color: var(--ink); }
+
+    /* Kitchens */
+    .rests { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .rest {
+      background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 9px; display: flex; gap: 11px; align-items: center;
+      opacity: 0; transform: translateY(8px); transition: opacity .45s ease, transform .45s ease;
+    }
+    .rest.on { opacity: 1; transform: none; }
+    .rest img { width: 52px; height: 52px; border-radius: 11px; object-fit: cover; flex-shrink: 0; }
+    .rest .nm { font-size: 13.5px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .rest .mt { font-size: 11.5px; color: var(--mute); margin-top: 2px; }
+    .tag { display: inline-block; margin-top: 4px; font-size: 10.5px; font-weight: 800; padding: 2px 8px; border-radius: 99px; }
+    .tag.p { background: #e6f9ef; color: var(--green-dark); }
+    .tag.n { background: #f1eff4; color: var(--mute); }
+
+    /* Price table */
+    .panel { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 14px 16px; flex: 1; min-height: 0; }
+    .legend { display: flex; gap: 14px; font-size: 11.5px; color: var(--mute); margin-bottom: 8px; font-weight: 600; }
+    .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 5px; vertical-align: -1px; }
+    .row {
+      display: grid; grid-template-columns: 150px 1fr 86px; gap: 12px; align-items: center; padding: 8px 0; border-bottom: 1px solid #f0edf3;
+      opacity: 0; transform: translateX(-8px); transition: opacity .4s ease, transform .4s ease;
+    }
+    .row:last-child { border-bottom: 0; }
+    .row.on { opacity: 1; transform: none; }
+    .row .dn { font-size: 13px; font-weight: 700; line-height: 1.15; }
+    .row .dn small { display: block; font-size: 10.5px; color: var(--mute); font-weight: 600; margin-top: 2px; }
+    .bars { position: relative; height: 24px; }
+    .bar { position: absolute; left: 0; top: 0; height: 11px; border-radius: 4px; width: 0; transition: width .8s cubic-bezier(.2,.8,.2,1); }
+    .bar.app { background: #f3b5ad; }
+    .bar.camp { top: 13px; background: var(--green); }
+    .bars span { position: absolute; top: -1px; font-size: 10.5px; font-weight: 800; color: var(--ink); white-space: nowrap; transition: left .8s cubic-bezier(.2,.8,.2,1); }
+    .row .sv { text-align: right; font-size: 13px; font-weight: 900; color: var(--green-dark); }
+    .row .sv small { display: block; font-size: 10.5px; color: var(--mute); font-weight: 600; }
+    .foot { margin-top: 8px; font-size: 11px; color: var(--mute); }
+  </style>
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <svg width="34" height="34" viewBox="0 0 36 36" fill="none"><rect width="36" height="36" rx="9" fill="#ff5200"/><path d="M18 5C12.5 5 8.5 9.1 8.5 14.5c0 5.3 4.8 10.6 8.4 15.4.5.7 1.7.7 2.2 0 3.6-4.8 8.4-10.1 8.4-15.4C27.5 9.1 23.5 5 18 5z" fill="#fff"/><path d="M27.6 14.3c-2.1.7-5.3 1-8.3 1-1.1 0-1.6-.6-1.6-1.6V9.5c0-.5.4-.9.9-.9s.9.4.9.9v3.6c0 .3.2.5.5.5 2.5 0 5.5-.3 7.6-1.1v1.8z" fill="#ff5200"/><path d="M10.4 20.8h6.7c1.2 0 2 .8 2 2v3.1c0 .5-.4.9-.9.9s-.9-.4-.9-.9v-2.7c0-.3-.3-.6-.6-.6h-5.4l-.9-1.8z" fill="#ff5200"/></svg>
+      <div><b>Swiggy Food MCP <span>· Campus Gate-Hub feed</span></b><small>https://mcp.swiggy.com/food · how the prototype gets kitchens, menus and app prices</small></div>
+    </div>
+    <div class="chips"><span class="chip">Read-only · 3 tools</span><span class="chip ok" id="src-chip">Verified capture</span></div>
+  </header>
+
+  <main class="body">
+    <section class="col">
+      <h2>Tool calls</h2>
+      <div class="call" id="c1">
+        <div class="call-hd"><span class="n">1</span><code>get_addresses</code><span class="status"><i class="spin"></i><span id="s1">waiting</span></span></div>
+        <pre><span class="k">args</span> {}</pre>
+        <div class="res" id="r1"></div>
+      </div>
+      <div class="call" id="c2">
+        <div class="call-hd"><span class="n">2</span><code>search_restaurants</code><span class="status"><i class="spin"></i><span id="s2">waiting</span></span></div>
+        <pre><span class="k">args</span> { <span class="k">"addressId"</span>: <span class="m">&lt;campus address&gt;</span>, <span class="k">"query"</span>: <span class="s">"biryani"</span> }</pre>
+        <div class="res" id="r2"></div>
+      </div>
+      <div class="call" id="c3">
+        <div class="call-hd"><span class="n">3</span><code>get_restaurant_menu</code><span class="status"><i class="spin"></i><span id="s3">waiting</span></span></div>
+        <pre><span class="k">args</span> { <span class="k">"addressId"</span>: <span class="m">&lt;campus address&gt;</span>, <span class="k">"restaurantId"</span>: <span class="s">"1234390"</span>, <span class="k">"page"</span>: 1 }
+<span class="k">args</span> { <span class="k">"addressId"</span>: <span class="m">&lt;campus address&gt;</span>, <span class="k">"restaurantId"</span>: <span class="s">"1385917"</span>, <span class="k">"page"</span>: 1 }</pre>
+        <div class="res" id="r3"></div>
+      </div>
+      <div class="locked">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6b6577" stroke-width="2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+        <div><code>place_food_order</code> <b>never called.</b> Orders, payment and riders in this prototype are simulated.</div>
+      </div>
+    </section>
+
+    <section class="col">
+      <div>
+        <h2>Kitchens returned for the campus address</h2>
+        <div class="rests" id="rests"></div>
+      </div>
+      <div class="panel">
+        <h2>What the app builds from it · app price vs campus price</h2>
+        <div class="legend"><span><i style="background:#f3b5ad"></i>Swiggy app price (from MCP)</span><span><i style="background:var(--green)"></i>Campus menu price (printed restaurant menu)</span></div>
+        <div id="rows"></div>
+        <div class="foot">Pista House campus prices are estimated (about 25% under app), to verify in a pilot.</div>
+      </div>
+    </section>
+  </main>
+
+  <script type="module">
+    import { money } from './logic.js';
+
+    const el = (id) => document.getElementById(id);
+    const pace = Number(new URLSearchParams(location.search).get('pace') || 1);
+    const sleep = (ms) => new Promise((r) => setTimeout(r, ms * pace));
+    const data = await (async () => {
+      try { const r = await fetch('/api/campus-run'); if (r.ok && (r.headers.get('content-type') || '').includes('json')) return await r.json(); } catch { /* static host */ }
+      return await (await fetch('./data.json')).json();
+    })();
+    const live = data.source === 'live';
+    const log = data.mcpLog ?? [];
+    el('src-chip').textContent = live ? 'Live from Swiggy MCP' : 'Verified capture · 7 Dec 2026';
+
+    const rests = data.restaurants ?? [];
+    const four = data.menus['1234390'] ?? [];
+    const pista = data.menus['1385917'] ?? [];
+    const near = Math.min(...rests.map((r) => r.distanceKm));
+    const far = Math.max(...rests.map((r) => r.distanceKm));
+    const msOf = (tool) => (live ? log.find((l) => l.tool === tool)?.ms : null);
+
+    const pick = ['184898662', '184898647', '184898660', '184898668', '203235771', '203235773'];
+    const all = [...four, ...pista];
+    const dishes = pick.map((id) => all.find((m) => m.id === id)).filter(Boolean);
+    const maxPrice = Math.max(...dishes.map((d) => d.appPrice));
+
+    el('rests').innerHTML = rests.map((r) => `<div class="rest" data-i>
+      <img src="/img/rest-${r.id}.jpg?v=4" alt="">
+      <div style="min-width:0"><div class="nm">${r.name}</div>
+      <div class="mt">${r.distanceKm} km · ★ ${r.avgRating} · ${r.deliveryTimeRange.toLowerCase()}</div>
+      <span class="tag ${r.partner ? 'p' : 'n'}">${r.partner ? 'On tonight\'s drop' : 'Joining later'}</span></div></div>`).join('');
+
+    el('rows').innerHTML = dishes.map((d) => {
+      const rest = four.some((m) => m.id === d.id) ? 'Four Seasons' : 'Pista House*';
+      return `<div class="row"><div class="dn">${d.name}<small>${rest}</small></div>
+        <div class="bars"><div class="bar app" data-w="${(d.appPrice / maxPrice) * 100}"></div><div class="bar camp" data-w="${(d.campusPrice / maxPrice) * 100}"></div>
+        <span class="la" data-w="${(d.appPrice / maxPrice) * 100}">${money(d.appPrice)}</span>
+        <span class="lc" style="top:12px;color:#148358" data-w="${(d.campusPrice / maxPrice) * 100}">${money(d.campusPrice)}</span></div>
+        <div class="sv">−${money(d.appPrice - d.campusPrice)}<small>${Math.round((d.appPrice / d.campusPrice - 1) * 100)}% markup</small></div></div>`;
+    }).join('');
+
+    function place(row) {
+      row.querySelectorAll('.bar').forEach((b) => { b.style.width = `${b.dataset.w}%`; });
+      row.querySelectorAll('.bars span').forEach((s) => { s.style.left = `calc(${s.dataset.w}% + 8px)`; });
+    }
+
+    async function run(id, resHtml, doneText) {
+      const c = el(`c${id}`);
+      c.classList.add('on', 'run');
+      el(`s${id}`).textContent = 'running';
+      await sleep(850);
+      el(`r${id}`).innerHTML = resHtml;
+      c.classList.replace('run', 'done');
+      el(`s${id}`).textContent = doneText;
+    }
+
+    window.runMcp = async function () {
+      await sleep(350);
+      await run(1, log.find((l) => l.tool === 'get_addresses')?.summary
+        ? `<b>→</b> ${live ? log.find((l) => l.tool === 'get_addresses').summary : 'Saved campus address: NMIMS University, Jadcherla'}`
+        : '<b>→</b> Saved campus address: NMIMS University, Jadcherla', msOf('get_addresses') ? `${msOf('get_addresses')} ms` : 'captured');
+      await sleep(550);
+      await run(2, `<b>→</b> ${rests.length} kitchens kept · nearest ${near} km, farthest ${far} km<br><span class="dim">${rests.map((r) => r.name.replace(' Restaurant', '').replace(' Tea & Bakery', '')).join(' · ')}</span>`,
+        msOf('search_restaurants') ? `${msOf('search_restaurants')} ms` : 'captured');
+      const kids = [...document.querySelectorAll('.rest')];
+      for (const k of kids) { k.classList.add('on'); await sleep(160); }
+      await sleep(350);
+      await run(3, `<b>→</b> ${four.length} dishes · Four Seasons<br><b>→</b> ${pista.length} dishes · Pista House<br><span class="dim">${four.length + pista.length} dishes with app prices</span>`,
+        msOf('get_restaurant_menu') ? `${msOf('get_restaurant_menu')} ms` : 'captured');
+      await sleep(450);
+      for (const r of document.querySelectorAll('.row')) { r.classList.add('on'); await sleep(40); place(r); await sleep(330); }
+    };
+
+    window.__mcpReady = true;
+    if (new URLSearchParams(location.search).get('autoplay') === '1') window.runMcp();
+  </script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+node_modules
+.mcp-auth.json
+server.js
+mcp.js
+logic.test.js
+data
+README.md
+package.json
+package-lock.json
+public/mockups
+public/mockups.html

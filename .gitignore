@@ -1,0 +1,6 @@
+node_modules/
+.mcp-auth.json
+.vercel/
+.DS_Store
+public/mockups/
+public/mockups.html
