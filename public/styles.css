@@ -21,21 +21,24 @@ body {
   color: var(--ink); display: flex; flex-direction: column; align-items: center;
 }
 .demo-bar {
-  display: inline-flex; align-items: center; gap: 5px; background: #141720; color: #fff;
-  padding: 5px 8px 5px 12px; border-radius: 99px; margin: 8px 0;
-  box-shadow: 0 6px 20px rgba(2,6,12,.18); font-size: 11.5px; z-index: 50;
+  display: inline-flex; align-items: center; justify-content: center; flex-wrap: nowrap;
+  gap: 4px; background: #141720; color: #fff; max-width: 412px; width: 412px;
+  padding: 5px 8px; border-radius: 99px; margin: 8px 0;
+  box-shadow: 0 6px 20px rgba(2,6,12,.18); font-size: 11px; z-index: 50;
+  transition: opacity .25s ease;
 }
-.demo-lbl { color: #a7adbd; font-weight: 700; margin-right: 2px; }
+body:has(.splash:not(.out)) .demo-bar { transition: none; opacity: 0; visibility: hidden; pointer-events: none; }
+.demo-lbl { color: #a7adbd; font-weight: 700; margin-right: 1px; white-space: nowrap; }
 .clean .demo-bar { display: none; }
 .demo-u {
-  border: 0; background: rgba(255,255,255,.1); color: #e4e7f0; font-size: 11.5px;
-  font-weight: 800; padding: 5px 11px; border-radius: 99px; cursor: pointer; transition: .15s;
+  border: 0; background: rgba(255,255,255,.1); color: #e4e7f0; font-size: 11px;
+  font-weight: 800; padding: 5px 9px; border-radius: 99px; cursor: pointer; transition: .15s; white-space: nowrap;
 }
 .demo-u.on { background: var(--orange); color: #fff; }
 .demo-u.in { box-shadow: inset 0 0 0 1.5px #36d399; }
 .demo-reset {
   border: 1px solid rgba(255,255,255,.22); background: transparent; color: #ffad66;
-  font-size: 11px; font-weight: 800; padding: 4px 9px; border-radius: 99px; cursor: pointer; margin-left: 3px;
+  font-size: 10.5px; font-weight: 800; padding: 4px 8px; border-radius: 99px; cursor: pointer; margin-left: 2px; white-space: nowrap;
 }
 .phone {
   width: 412px; min-height: calc(100vh - 50px); background: var(--bg); position: relative;
@@ -1061,5 +1064,6 @@ td.bad { color: var(--red); font-weight: 600; }
 @media (max-width: 430px) {
   body { background: var(--bg); }
   .phone, .bnav, .pay-bar, .splash, .sheet { width: 100%; border-radius: 0; }
+  .demo-bar { width: calc(100% - 16px); max-width: none; }
   .cart-float { width: calc(100% - 24px); }
 }
