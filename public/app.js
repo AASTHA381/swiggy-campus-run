@@ -1031,8 +1031,11 @@ function cartScreen() {
   </div>
 
   <div class="pay-bar">
-    <div><div style="font-size:10px;color:var(--mute);font-weight:700">${isGateHub ? 'UPI HOLD (₹0 NOW)' : 'PAY USING ▴'}</div><div style="font-size:13.5px;font-weight:800">${state.payMethod}</div></div>
-    <button class="pay-cta" style="font-size:14px" data-act="pay">${ctaLabel}</button>
+    <button class="pay-method-btn" data-act="open-payment">
+      <div style="font-size:10px;color:var(--mute);font-weight:700">${isGateHub ? 'PAY USING ▴ · UPI HOLD' : 'PAY USING ▴'}</div>
+      <div style="font-size:13.5px;font-weight:800;color:var(--ink)">${state.payMethod}</div>
+    </button>
+    <button class="pay-cta" style="font-size:14px" data-act="open-payment">${ctaLabel}</button>
   </div>`;
 }
 
@@ -1099,8 +1102,15 @@ function trackingScreen() {
   const myBayNum = Number(String(myBay).replace(/\D/g, '')) || 1;
   const count = Math.max(1, ps.committedCount);
   const pct = Math.min(100, (ps.committedTotal / ps.min) * 100);
-  const nextStudent = !state.pool?.participants?.some((p) => p.userId === 'namitha') ? 'namitha' : !state.pool?.participants?.some((p) => p.userId === 'rohan') ? 'rohan' : null;
+  const nextStudent =
+    state.pool?.participants?.find((p) => p.userId !== state.userId && p.status === 'cart')?.userId ||
+    (!state.pool?.participants?.some((p) => p.userId === 'namitha') ? 'namitha'
+      : !state.pool?.participants?.some((p) => p.userId === 'rohan') ? 'rohan'
+        : !state.pool?.participants?.some((p) => p.userId === 'aastha') ? 'aastha' : null);
+  const nextPart = nextStudent ? state.pool?.participants?.find((p) => p.userId === nextStudent) : null;
   const nextName = nextStudent ? USERS[nextStudent].name : null;
+  const myPayAmt = me?.foodTotal ?? cartCampusTotal();
+  const isUnpaid = !me || me.status === 'cart';
 
   const participantRows = renderPoolRoster(state.pool?.participants);
 
@@ -1122,10 +1132,25 @@ function trackingScreen() {
       </div>
 
       <div class="card">
-        <div class="card-label">Share to Lock Faster (Hero Flow 2)</div>
+        <div class="row" style="padding:0;margin-bottom:8px">
+          <div class="card-label" style="margin:0">Your Payment</div>
+          <span class="ver-tag" style="${isUnpaid ? 'background:#fff4e8;color:var(--orange-deep)' : ''}">${isUnpaid ? 'Not Paid Yet' : 'UPI Hold Authorised ✓'}</span>
+        </div>
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;background:#f8f9fb;border:1px solid var(--line);border-radius:12px;margin-bottom:10px">
+          <div>
+            <div style="font-size:13.5px;font-weight:800;color:var(--ink)">${state.payMethod} · ${money(myPayAmt)}</div>
+            <div style="font-size:11.5px;color:var(--mute);margin-top:2px">${isUnpaid ? 'Authorise UPI Hold or pay now to confirm your food' : `Auto-debits when batch hits ${money(ps.min)} (${money(ps.missing)} left)`}</div>
+          </div>
+          <button class="add-outline" style="padding:5px 10px;font-size:11.5px;flex-shrink:0" data-act="open-payment">Change</button>
+        </div>
+        <button class="pay-cta" style="width:100%;font-size:13.5px" data-act="pay-now">💳 Pay ${money(myPayAmt)} Now via ${state.payMethod}</button>
+        ${nextStudent ? `<button class="btn ghost" style="margin-top:8px" data-act="demo-switch" data-user="${nextStudent}" data-screen="${nextPart ? 'cart' : 'home'}">${nextPart ? `Switch to ${nextName} (${money(nextPart.foodTotal)} in cart) to Pay &amp; Lock Batch →` : `Or Test Flow 1: Open Swiggy as ${nextName} →`}</button>` : ''}
+      </div>
+
+      <div class="card">
+        <div class="card-label">Share to Lock Faster</div>
         <p style="font-size:12.5px;color:var(--mute);margin:0 0 10px">Drop the Swiggy bulk card into your private NMIMS hostel WhatsApp group—anyone who taps it lands straight on this <b>${state.pool?.dropTime ?? slot.arriveBy}</b> pool.</p>
         <button class="wa-btn" data-act="open-wa">📲 Share Bulk Card to Hostel WhatsApp</button>
-        ${nextStudent ? `<button class="btn ghost" style="margin-top:8px" data-act="demo-switch" data-user="${nextStudent}">Or Test Flow 1: Open Swiggy as ${nextName} →</button>` : ''}
       </div>
 
       <div class="card">
@@ -1217,6 +1242,51 @@ function renderAiMsg(m) {
 
 function sheetOverlay() {
   if (!state.sheet) return '';
+  if (state.sheet === 'payment') {
+    const slot = activeSlot();
+    const ps = livePoolSummary();
+    const isGateHub = state.deliveryMode === 'gatehub';
+    const c = state.lines.length ? compare(data, state.lines, Math.max(1, ps.students), state.studentOne) : null;
+    const activeDelivery = c ? (isGateHub ? c.runFeeShare : (c.swiggyFee + (state.deliveryMode === 'express' ? 24 : 0))) : 0;
+    const activeFood = c ? (isGateHub ? c.foodAfterDiscount : c.app) : (myPoolEntry()?.foodTotal ?? 0);
+    const gst = c ? activeFood * data.run.otherChargesRate : 0;
+    const toPay = activeFood + activeDelivery + gst + state.tip;
+
+    const methods = [
+      { id: 'Paytm UPI', sub: 'Preferred · Instant UPI Hold & Auto-Capture', badge: 'RECOMMENDED' },
+      { id: 'Google Pay UPI', sub: 'UPI Autopay / Hold supported' },
+      { id: 'PhonePe UPI', sub: 'Zero-fee UPI payment' },
+      { id: 'Swiggy Money Wallet', sub: 'Available balance: ₹1,250' },
+      ...state.savedCards.map((sc) => ({ id: sc.label, sub: `${sc.net} · Saved Card` })),
+    ];
+
+    return `<div class="backdrop" data-act="backdrop">
+      <div class="sheet">
+        <div class="sheet-head">
+          <div>
+            <h3 style="margin:0">Select Payment Method</h3>
+            <div style="font-size:12px;color:var(--mute);margin-top:2px">To Pay <b>${money2(toPay)}</b> · ${isGateHub ? `${slot.arriveBy} Gate-Hub Drop` : 'Direct Delivery'}</div>
+          </div>
+          <button class="xbtn" data-act="close-sheet">×</button>
+        </div>
+        <div class="pay-opt-list">
+          ${methods.map((m) => `<div class="dtype ${state.payMethod === m.id ? 'on' : ''}" data-act="set-pay" data-id="${m.id}">
+            <div class="radio"></div>
+            <div style="flex:1;min-width:0">
+              <div style="font-size:13.5px;font-weight:800;display:flex;align-items:center;gap:6px">${m.id}${m.badge ? `<span class="ver-tag">${m.badge}</span>` : ''}</div>
+              <div style="font-size:11.5px;color:var(--mute);margin-top:1px">${m.sub}</div>
+            </div>
+          </div>`).join('')}
+        </div>
+        ${isGateHub && !ps.wouldConfirm ? `
+          <button class="pay-cta" style="width:100%;font-size:14px" data-act="pay-hold">⏳ Authorise UPI Hold (${money2(toPay)} · ₹0 debited now)</button>
+          <button class="btn ghost" style="padding:11px 14px" data-act="pay-now">💳 Pay ${money2(toPay)} Now &amp; Confirm Immediately</button>
+        ` : `
+          <button class="pay-cta" style="width:100%;font-size:14px" data-act="pay-now">💳 Pay ${money2(toPay)} via ${state.payMethod}</button>
+        `}
+      </div>
+    </div>`;
+  }
   if (state.sheet === 'whatsapp') {
     const slot = activeSlot();
     const ps = livePoolSummary();
@@ -1821,11 +1891,12 @@ function render(preserveFocusId = null) {
   }
 }
 
-function startTracking() {
+function startTracking(forceConfirm = false) {
   const slot = activeSlot();
   const u = currentUser();
   const menu = allMenuItems(data);
-  const myFoodTotal = linesTotal(state.lines, menu, 'campusPrice');
+  const activeLines = state.lines.length ? state.lines : (myPoolEntry()?.lines ?? []);
+  const myFoodTotal = linesTotal(activeLines, menu, 'campusPrice');
 
   if (!state.pool) {
     state.pool = {
@@ -1847,12 +1918,13 @@ function startTracking() {
   const entry = {
     userId: u.id,
     name: u.name,
-    lines: state.lines.map((l) => ({ ...l })),
+    lines: activeLines.map((l) => ({ ...l })),
     foodTotal: myFoodTotal,
-    itemsText: summarizeLines(state.lines),
+    itemsText: summarizeLines(activeLines),
     bay: bayNum,
     pin: pinCode,
-    status: 'held',
+    status: forceConfirm ? 'captured' : 'held',
+    payMethod: state.payMethod,
   };
   if (existing) Object.assign(existing, entry);
   else state.pool.participants.push(entry);
@@ -1860,14 +1932,15 @@ function startTracking() {
   const totalCommitted = state.pool.participants
     .filter((p) => p.status !== 'cart')
     .reduce((s, p) => s + p.foodTotal, 0);
-  if (totalCommitted >= state.pool.minAmount) {
+  if (forceConfirm || totalCommitted >= state.pool.minAmount) {
     state.pool.confirmed = true;
     state.pool.participants.forEach((p) => { if (p.status !== 'cart') p.status = 'captured'; });
   }
 
+  state.sheet = null;
   state.bay = bayNum;
   state.pin = pinCode;
-  state.carts[u.id] = [...state.lines];
+  state.carts[u.id] = [...activeLines];
   state.screen = 'tracking';
   state.stage = state.pool.confirmed ? 0 : 0;
   savePool();
@@ -2000,7 +2073,7 @@ root.addEventListener('click', async (e) => {
     window.scrollTo(0, 0);
   }
   else if (a === 'demo-switch') {
-    switchStudent(t.dataset.user, { viaInviteFrom: null, targetScreen: 'home' });
+    switchStudent(t.dataset.user, { viaInviteFrom: null, targetScreen: t.dataset.screen || 'home' });
     return;
   }
   else if (a === 'wa-open-link') {
@@ -2056,7 +2129,9 @@ root.addEventListener('click', async (e) => {
       window.scrollTo(0, 0);
     }
   }
-  else if (a === 'pay') { startTracking(); window.scrollTo(0, 0); }
+  else if (a === 'open-payment') { state.sheet = 'payment'; }
+  else if (a === 'pay' || a === 'pay-hold') { startTracking(false); window.scrollTo(0, 0); }
+  else if (a === 'pay-now') { startTracking(true); window.scrollTo(0, 0); }
   else if (a === 'unlock') { clearInterval(timer); state.stage = 4; syncToDriver({ collected: true, stage: 4 }); }
   else if (a === 'restart' || a === 'reset-all') {
     resetCampusDemo();

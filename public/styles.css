@@ -1050,6 +1050,13 @@ td.bad { color: var(--red); font-weight: 600; }
   gap: 10px; cursor: pointer; box-shadow: 0 5px 14px rgba(45,13,71,.2);
 }
 
+.pay-method-btn {
+  border: 0; background: transparent; text-align: left; padding: 2px 4px; cursor: pointer;
+}
+.pay-opt-list {
+  display: flex; flex-direction: column; gap: 8px; max-height: 46vh; overflow-y: auto;
+}
+
 /* Keep authentic 412px mobile app shell on desktop; full width only on actual phones. */
 @media (max-width: 430px) {
   body { background: var(--bg); }
